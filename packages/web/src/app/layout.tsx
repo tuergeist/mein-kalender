@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Providers } from "./providers";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/geist-mono";
 import "./globals.css";
 
 const satoshi = localFont({
@@ -13,20 +14,6 @@ const satoshi = localFont({
   ],
   variable: "--font-satoshi",
   display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-dm-sans",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -45,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="de" className={`light ${satoshi.variable} ${dmSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="de" className={`light ${satoshi.variable}`} suppressHydrationWarning>
       <head>
         <script defer src="https://api.pirsch.io/pa.js" id="pianjs" data-code="tlkwjKBDo5OXWaLS7O7kFPuDT8XFnH55" />
       </head>

@@ -60,6 +60,8 @@
   --status-error-bg:    #FEF2F2;
 
   /* Font stacks */
+  --font-dm-sans: 'DM Sans Variable';
+  --font-geist-mono: 'Geist Mono Variable';
   --font-display: 'Satoshi', var(--font-satoshi), system-ui, -apple-system, sans-serif;
   --font-sans:    'DM Sans', var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-mono:    'Geist Mono', var(--font-geist-mono), 'JetBrains Mono', monospace;
