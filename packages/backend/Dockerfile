@@ -1,4 +1,4 @@
-FROM node:22-alpine AS base
+FROM node:22-alpine@sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f AS base
 
 FROM base AS deps
 WORKDIR /app
@@ -13,7 +13,10 @@ COPY packages/backend ./packages/backend
 COPY package.json ./
 RUN cd packages/backend && npx prisma generate && npx tsc
 
-FROM base AS runner-api
+FROM base AS runtime
+RUN npm install --global npm@11.21.3 && npm cache clean --force
+
+FROM runtime AS runner-api
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
@@ -23,7 +26,7 @@ COPY --from=builder /app/packages/backend/prisma ./prisma
 EXPOSE 4200
 CMD ["sh", "-c", "npx prisma migrate deploy && node dist/server.js"]
 
-FROM base AS runner-worker
+FROM runtime AS runner-worker
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
